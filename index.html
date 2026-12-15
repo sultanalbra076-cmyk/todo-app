@@ -12,6 +12,15 @@
 
     <form id="task-form">
     <input id="task-input" type="text" placeholder="اكتب مهمة جديدة..." required>
+    <label for="task-priority">الأولوية:</label>
+<select id="task-priority">
+    <option value="low">منخفضة</option>
+    <option value="medium" selected>متوسطة</option>
+    <option value="high">عالية</option>
+</select>
+
+<label for="task-date">موعد المهمة:</label>
+<input id="task-date" type="date">
     <button type="submit">أضف المهمة</button>
     </form>
     <div id="task-filters">

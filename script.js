@@ -30,6 +30,20 @@ tasks.forEach(function (task, index) {
     text.className = "task-text";
     text.textContent = task.name;
 
+    const details = document.createElement("small");
+details.className = "task-details";
+
+const priorityNames = {
+    low: "منخفضة",
+    medium: "متوسطة",
+    high: "عالية"
+};
+
+const priorityText = priorityNames[task.priority] || "متوسطة";
+const dateText = task.date ? " | الموعد: " + task.date : "";
+
+details.textContent = "الأولوية: " + priorityText + dateText;
+
     const completeButton = document.createElement("button");
     completeButton.type = "button";
     completeButton.className = "complete-button";
@@ -52,7 +66,7 @@ tasks.forEach(function (task, index) {
     renderTasks();
     });
 
-    item.append(text, completeButton, deleteButton);
+    item.append(text, details, completeButton, deleteButton);
     taskList.appendChild(item);
 });
 }
@@ -73,12 +87,17 @@ form.addEventListener("submit", function (event) {
 event.preventDefault();
 
 const taskName = input.value.trim();
+const taskPriority = document.getElementById("task-priority").value;
+const taskDate = document.getElementById("task-date").value;
+
 if (taskName === "") return;
 
-tasks.push({ name: taskName, completed: false });
+tasks.push({ name: taskName, completed: false, priority: taskPriority, date: taskDate });
 saveTasks();
 renderTasks();
 input.value = "";
+document.getElementById("task-priority").value = "medium";
+document.getElementById("task-date").value = "";
 });
 
 renderTasks();
